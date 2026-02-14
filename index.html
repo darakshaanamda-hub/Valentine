@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rahul ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(to top, #ff758c, #ffb6c1);
+  text-align: center;
+}
+
+/* Intro Screen */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #ff4d6d;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+  cursor: pointer;
+  padding: 20px;
+}
+
+#intro h1 { font-size: 28px; margin-bottom: 10px; }
+#intro p { font-size: 16px; opacity: 0.9; }
+
+/* Balloons */
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  width: 70px;
+  height: 90px;
+  background: radial-gradient(circle at 30% 30%, #fff, #ff4d6d);
+  border-radius: 50%;
+  cursor: pointer;
+  animation: floatUp 10s linear forwards;
+  box-shadow: inset -5px -10px 20px rgba(0,0,0,0.2);
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: #555;
+  bottom: -40px;
+  left: 50%;
+}
+
+@keyframes floatUp {
+  from { bottom: -120px; }
+  to { bottom: 110%; }
+}
+
+/* Message Popup */
+.message {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  display: none;
+  font-size: 18px;
+  width: 85%;
+  max-width: 320px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Final Screen */
+#finalScreen {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #ff4d6d;
+  color: white;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+#finalScreen h1 { font-size: 28px; }
+#finalScreen p { font-size: 18px; }
+
+.fade {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+  animation-delay: 2s;
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatHearts 6s linear infinite;
+}
+
+@keyframes floatHearts {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4d6d;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro" onclick="startExperience()">
+  <h1>💖 For Rahul 💖</h1>
+  <p>Tap to open your surprise</p>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="message" id="msgBox"></div>
+
+<div id="finalScreen">
+  <h1>Happy Valentine's Day 💖</h1>
+  <p>You mean more to me than I say sometimes.</p>
+  <p class="fade">I love you Rahul 💖</p>
+  <button onclick="location.reload()">Replay</button>
+</div>
+
+<script>
+const messages = [
+"Hey you… yes YOU Mr. Tall, Dark and Handsome 👀",
+"I know we fight sometimes… but I never stop caring.",
+"You’re still my favorite person at the end of the day.",
+"Even when things feel messy… I still choose you.",
+"You are my forever Valentine baby.",
+"And maybe… I just miss you a little extra today 🫶"
+];
+
+let index = 0;
+
+function startExperience() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("bgMusic").play().catch(() => {});
+
+  messages.forEach((_, i) => {
+    setTimeout(createBalloon, i * 1500);
+  });
+}
+
+function createBalloon() {
+  if(index >= messages.length) return;
+
+  let balloon = document.createElement("div");
+  balloon.className = "balloon";
+  balloon.style.left = Math.random() * 85 + "%";
+
+  balloon.onclick = () => {
+    showMessage(messages[index]);
+    balloon.remove();
+    index++;
+
+    if(index === messages.length) {
+      setTimeout(showFinal, 2500);
+    }
+  };
+
+  document.body.appendChild(balloon);
+}
+
+function showMessage(text) {
+  let box = document.getElementById("msgBox");
+  box.innerText = text;
+  box.style.display = "block";
+
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 4000);
+}
+
+function showFinal() {
+  document.getElementById("finalScreen").style.display = "flex";
+  createHearts();
+}
+
+function createHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "%";
+    document.getElementById("finalScreen").appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }, 500);
+}
+</script>
+
+</body>
+</html>
